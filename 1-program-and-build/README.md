@@ -48,7 +48,7 @@ Every table you open has six tabs:
 - Quality: checks such as whether the regions add up to the national total, plus gaps, duplicates and provisional figures.
 - Export: an HTML report that opens offline, CSV, an Excel workbook, a SQLite file, or all of it in one zip.
 
-The button in the top right corner switches the language. It changes the interface, the written findings and the exports. Category names follow too: the program uses the Albanian wording of the file itself when the file has one, and a built-in list of common labels (regions, sexes, age groups, product groups) when it does not. Anything else stays as INSTAT wrote it. The Albanian has not been checked by a native speaker yet. If something reads wrong, please open an issue.
+The button in the top right corner switches the language. It changes the interface, the written findings and the exports. Category names follow too: the program uses the Albanian wording of the file itself when the file has one, and a built-in list of common labels (regions, sexes, age groups, product groups) when it does not. Anything else stays as INSTAT wrote it. 
 
 The findings come from fixed rules, not from an AI service, and they only say what the numbers did, never why. They are good for a first read. Check anything you plan to publish against INSTAT's own publication.
 
