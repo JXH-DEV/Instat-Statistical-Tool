@@ -86,5 +86,3 @@ def save_dataset(conn: sqlite3.Connection, dataset_id: str, table, profile, anal
     conn.executemany("INSERT INTO findings VALUES(?,?,?,?,?,?,?)", [
         (dataset_id, f.section, f.kind, f.subject, f.text, f.importance, json.dumps(f.data, default=str)) for f in analysis.facts])
     conn.executemany("INSERT INTO checks VALUES(?,?,?,?)", [(dataset_id, c.name, c.status, c.detail) for c in analysis.checks])
-
-
