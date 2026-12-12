@@ -20,7 +20,7 @@ jobs:
   test:
     name: Tests, Python ${{ matrix.python }}, ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -39,9 +39,9 @@ jobs:
         run: python -m pip install -e ".[dev]"
       - name: Run the tests
         shell: bash
-        run: python -m pytest --cov --tb=short 2>&1 | tee "$RUNNER_TEMP/pytest.log"
+        run: python -m pytest --cov --tb=short --timeout=120 2>&1 | tee "$RUNNER_TEMP/pytest.log"
       - name: Put the failed tests and the end of the output on the run page
-        if: failure()
+        if: failure() || cancelled()
         shell: bash
         run: |
           grep -E '^(FAILED|ERROR) ' "$RUNNER_TEMP/pytest.log" | head -n 10 | while IFS= read -r line; do

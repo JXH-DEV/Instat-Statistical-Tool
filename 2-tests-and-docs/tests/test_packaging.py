@@ -58,13 +58,33 @@ def test_shell_scripts_are_zipped_with_lf_endings(build, tmp_path):
         assert z.read("start.bat") == b"@echo off\r\necho hi\r\n", "Windows scripts keep their line endings"
 
 
-@pytest.mark.skipif(shutil.which("bash") is None, reason="needs bash")
-def test_the_shell_scripts_parse_and_have_no_carriage_returns():
-    for name in ("start-instat-explorer.sh", "Start-INSTAT-Explorer.command"):
-        path = ROOT / "packaging" / "unix" / name
-        script = path.read_bytes()
-        assert b"\r" not in script, name
-        assert subprocess.run(["bash", "-n"], input=script, capture_output=True, check=False).returncode == 0, name
+UNIX_SCRIPTS = ("start-instat-explorer.sh", "Start-INSTAT-Explorer.command")
+
+
+def working_bash() -> str | None:
+    """A bash that can run a script. On Windows the name may belong to the WSL launcher, which fails when no Linux distribution is installed."""
+    exe = shutil.which("bash")
+    if exe is None:
+        return None
+    try:
+        return exe if subprocess.run([exe, "-c", "exit 0"], capture_output=True, check=False, timeout=60).returncode == 0 else None
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+
+
+BASH = working_bash()
+
+
+@pytest.mark.parametrize("name", UNIX_SCRIPTS)
+def test_the_shell_scripts_have_no_carriage_returns(name):
+    assert b"\r" not in (ROOT / "packaging" / "unix" / name).read_bytes()
+
+
+@pytest.mark.skipif(BASH is None, reason="needs a working bash")
+@pytest.mark.parametrize("name", UNIX_SCRIPTS)
+def test_the_shell_scripts_parse(name):
+    parsed = subprocess.run([BASH, "-n"], input=(ROOT / "packaging" / "unix" / name).read_bytes(), capture_output=True, check=False)
+    assert parsed.returncode == 0, parsed.stderr.decode(errors="replace")[:300]
 
 
 def test_tree_lists_files_with_forward_slashes(build, tmp_path):

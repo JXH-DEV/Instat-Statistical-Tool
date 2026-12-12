@@ -42,6 +42,7 @@ Issues = "https://github.com/JXH-DEV/Instat-Statistical-Tool/issues"
 dev = [
     "pytest>=8",
     "pytest-cov>=5",
+    "pytest-timeout>=2.3",  # CI only: a test that hangs fails after a while and is named, instead of holding up the run
     "ruff>=0.6",
     "mypy>=1.10",
     "bandit>=1.7",

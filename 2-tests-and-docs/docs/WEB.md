@@ -33,10 +33,14 @@ python tools/build_web.py --out site        # needs an internet connection the f
 python -m http.server -d site               # to try it: http://localhost:8000
 ```
 
-`site` is a folder of static files, about 22 MB, that any web host can serve. Every address in it is relative, so it also works from a sub-folder. Nothing in this repository publishes it for you. For GitHub Pages, upload the built folder or add a workflow that runs the two commands above and publishes `site`.
+`site` is a folder of static files, about 22 MB, that any web host can serve. Every address in it is relative, so it also works from a sub-folder. The scripts, the style sheets, the worker and the program's package carry the version in their address, so a new release is never mixed with the files of the last one when a host lets browsers keep files for a few minutes.
+
+### On GitHub Pages
+
+`.github/workflows/web.yml` builds the site on every push and pull request, clicks through it in a real browser, and on `main` publishes it. It needs one setting, once: under Settings, Pages, choose **GitHub Actions** as the source. The site is then at `https://<user>.github.io/<repository>/`. With the default source, "Deploy from a branch", Pages shows the README instead of the program.
 
 The build downloads Pyodide once into `.web-cache` and refuses anything whose hash differs from the one pinned in `tools/build_web.py` (Pyodide 314.0.7). To move to a newer Pyodide, change the version and the pinned hash together and check the result with `python tools/screenshots.py --web site`. `site/THIRD-PARTY.txt` lists what the site contains and under which licence (Pyodide is MPL-2.0).
 
 ## Testing
 
-`python tools/screenshots.py --web site` serves the built site and runs the same journey as for the local program in a real browser: the demo, every tab, Albanian, a phone-sized screen, the exported report and a file that is not a spreadsheet, and real files when you give them. It fails on any console error, failed request or Content-Security-Policy violation. The page carries a strict policy of its own (`script-src 'self'`, no inline script or style).
+`python tools/screenshots.py --web site` serves the built site and runs the same journey as for the local program in a real browser: the demo, every tab, Albanian, a phone-sized screen, the exported report and a file that is not a spreadsheet, and real files when you give them. It fails on any console error, failed request or Content-Security-Policy violation, and the workflow above runs it before every publication. The page carries a strict policy of its own (`script-src 'self'`, no inline script or style).
