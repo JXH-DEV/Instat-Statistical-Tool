@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# what the tools in 1-program-and-build make
+/1-program-and-build/build/
+/1-program-and-build/dist/
+/1-program-and-build/site/
+/1-program-and-build/.web-cache/
+/1-program-and-build/data/
+/1-program-and-build/survey.json
+/1-program-and-build/mutation.json

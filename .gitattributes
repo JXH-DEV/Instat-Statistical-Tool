@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.bat -text
+/1-program-and-build/packaging/windows/*.txt -text
+*.png binary
