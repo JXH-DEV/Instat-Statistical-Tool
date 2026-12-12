@@ -1,7 +1,7 @@
 # Pictures of the program
 
-Made by `python tools/screenshots.py`, which drives the stand-alone program in a real browser. The demo uses invented numbers; the pictures of real
-INSTAT files are marked.
+Made by `python tools/screenshots.py` (run in `1-program-and-build`), which drives the program in a real browser. The demo uses invented numbers, and the pictures
+of real INSTAT files are marked.
 
 ## The tabs
 
@@ -44,7 +44,7 @@ INSTAT files are marked.
 
 ## The web version
 
-The same page, running in the browser (`WEB.md`): upload and demo only, because a browser cannot fetch from instat.gov.al.
+The same page, running in the browser ([WEB.md](WEB.md)): upload and demo only, because a browser cannot fetch from instat.gov.al.
 
 | | |
 |---|---|
