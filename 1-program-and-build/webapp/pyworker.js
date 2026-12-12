@@ -3,6 +3,7 @@
 import {loadPyodide} from './pyodide/pyodide.mjs';
 
 const here = new URL('.', import.meta.url);
+const stamp = new URL(import.meta.url).search;  // the page's "?v=<version>", passed on to the package below
 
 const GLUE = `
 import sys
@@ -23,14 +24,17 @@ handle
 let handle = null;
 
 async function boot() {
+  postMessage({type: 'step', name: 'python'});
   const py = await loadPyodide({
     indexURL: new URL('pyodide/', here).href,
     lockFileURL: new URL('pyodide/pyodide-lock.json', here).href,
     stdout: () => {},
     stderr: text => postMessage({type: 'log', text}),
   });
+  postMessage({type: 'step', name: 'libraries'});
   await py.loadPackage(['numpy', 'pandas', 'xlrd']);
-  const zip = await (await fetch(new URL('instatkit.zip', here))).arrayBuffer();
+  postMessage({type: 'step', name: 'program'});
+  const zip = await (await fetch(new URL('instatkit.zip' + stamp, here))).arrayBuffer();
   py.unpackArchive(zip, 'zip', {extractDir: '/opt/instat'});
   handle = py.runPython(GLUE);
   call({method: 'GET', target: '/api/state', headers: {'x-language': 'en'}, body: new Uint8Array(0)});  // imports pandas and the analysis code now

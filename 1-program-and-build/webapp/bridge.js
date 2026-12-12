@@ -2,14 +2,17 @@
 /* The web version. The page (app.js) asks for /api/... as it would ask a local server; here those requests go to a Web Worker that
    runs the same Python program (Pyodide) inside this browser. Nothing is sent to any server. */
 (() => {
+  const stamp = new URL(document.currentScript.src).search;  // "?v=<version>": the worker and the package carry it too, so a new release never meets the files of the last one
   const page = document.documentElement.lang === 'sq' ? 'sq' : 'en';
   const TEXT = {
     en: {
       loading: 'Starting the analysis engine in your browser. The first visit downloads about 22 MB, which the browser keeps for next time.',
+      steps: {python: 'Loading Python …', libraries: 'Loading numpy and pandas …', program: 'Starting the program …'},
       failed: 'The analysis engine could not be started',
     },
     sq: {
       loading: 'Po niset motori i analizës në shfletuesin tënd. Vizita e parë shkarkon rreth 22 MB, që shfletuesi i mban për herën tjetër.',
+      steps: {python: 'Po ngarkohet Python …', libraries: 'Po ngarkohen numpy dhe pandas …', program: 'Po niset programi …'},
       failed: 'Motori i analizës nuk u nis',
     },
   }[page];
@@ -40,7 +43,7 @@
 
   const pending = new Map();
   let nextId = 0;
-  const worker = new Worker('pyworker.js', {type: 'module'});
+  const worker = new Worker('pyworker.js' + stamp, {type: 'module'});
   const ready = new Promise((resolve, reject) => {
     const fail = reason => {
       const error = new Error(`${TEXT.failed}: ${reason}`);
@@ -50,6 +53,7 @@
     };
     worker.onmessage = ({data}) => {
       if (data.type === 'ready') { note?.remove(); resolve(); }
+      else if (data.type === 'step') show(`${TEXT.loading} ${TEXT.steps[data.name]}`);
       else if (data.type === 'failed') fail(data.message);
       else if (data.type === 'log') console.warn(data.text);
       else if (data.type === 'reply') { pending.get(data.id)?.(data); pending.delete(data.id); }

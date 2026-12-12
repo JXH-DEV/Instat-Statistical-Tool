@@ -6,6 +6,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -106,6 +107,23 @@ def test_a_folder_that_is_not_a_build_is_never_emptied(web, tmp_path):
     with pytest.raises(SystemExit):
         web.build(precious, tmp_path / "cache")
     assert (precious / "thesis.docx").read_text() == "do not delete"
+
+
+def test_every_start_up_step_of_the_worker_has_a_sentence_in_both_languages():
+    worker = (ROOT / "webapp" / "pyworker.js").read_text(encoding="utf-8")
+    bridge = (ROOT / "webapp" / "bridge.js").read_text(encoding="utf-8")
+    steps = re.findall(r"type: 'step', name: '(\w+)'", worker)
+    assert steps, "the worker reports no steps"
+    for step in steps:
+        assert len(re.findall(rf"\b{step}: '", bridge)) == 2, f"'{step}' needs a sentence in English and in Albanian"
+
+
+def test_the_worker_and_the_package_are_fetched_with_the_version_of_the_page():
+    """A static host may keep a file for minutes, so a new release must not meet the worker or the package of the last one."""
+    bridge = (ROOT / "webapp" / "bridge.js").read_text(encoding="utf-8")
+    worker = (ROOT / "webapp" / "pyworker.js").read_text(encoding="utf-8")
+    assert "document.currentScript.src" in bridge and "new Worker('pyworker.js' + stamp" in bridge
+    assert "import.meta.url).search" in worker and "'instatkit.zip' + stamp" in worker
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="needs node")
