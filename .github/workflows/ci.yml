@@ -40,10 +40,13 @@ jobs:
       - name: Run the tests
         shell: bash
         run: python -m pytest --cov --tb=short 2>&1 | tee "$RUNNER_TEMP/pytest.log"
-      - name: Put the end of the test output on the run page
+      - name: Put the failed tests and the end of the output on the run page
         if: failure()
         shell: bash
         run: |
+          grep -E '^(FAILED|ERROR) ' "$RUNNER_TEMP/pytest.log" | head -n 10 | while IFS= read -r line; do
+            echo "::error title=Test failed::${line:0:400}"
+          done
           {
             echo '```'
             tail -n 150 "$RUNNER_TEMP/pytest.log"
