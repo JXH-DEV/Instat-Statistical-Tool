@@ -103,7 +103,7 @@ def test_hidden_rows_columns_and_sheets():
             sheet("Deep", "<Row>" + cell("y") + "</Row>", options="<WorksheetOptions><Visible>SheetVeryHidden</Visible></WorksheetOptions>") +
             sheet("Fine", "<Row>" + cell("z") + "</Row>", options="<WorksheetOptions><Visible>SheetVisible</Visible></WorksheetOptions>"))
     book = parse(doc(body))
-    shown, gone, deep, fine = book.sheets
+    shown = book.sheets[0]
     assert shown.hidden_rows == {1} and shown.hidden_cols == {1, 2}
     assert [s.visible for s in book.sheets] == [True, False, False, True]
 

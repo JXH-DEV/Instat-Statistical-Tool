@@ -5,11 +5,12 @@ from __future__ import annotations
 
 import importlib.util
 import sys
-from pathlib import Path
 
 import pytest
 
-SCRIPT = Path(__file__).resolve().parent.parent / "tools" / "check_published.py"
+from instatkit.config import ROOT
+
+SCRIPT = ROOT / "tools" / "check_published.py"
 
 
 @pytest.fixture(scope="module")

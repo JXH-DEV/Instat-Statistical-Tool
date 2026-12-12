@@ -10,6 +10,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
+authors = [{ name = "JXH-DEV" }]
 keywords = ["INSTAT", "Albania", "statistics", "Excel", "data cleaning", "education", "open data"]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -35,7 +36,6 @@ dependencies = [
 [project.urls]
 Homepage = "https://github.com/JXH-DEV/Instat-Statistical-Tool"
 Issues = "https://github.com/JXH-DEV/Instat-Statistical-Tool/issues"
-Changelog = "https://github.com/JXH-DEV/Instat-Statistical-Tool/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 # tools for working on the program itself; none of them is needed to run it
@@ -57,7 +57,7 @@ instat = "instatkit.cli:main"
 instat-explorer = "instatkit.cli:app_main"
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["../2-tests-and-docs/tests"]
 pythonpath = ["."]
 addopts = "-ra"
 filterwarnings = ["error::DeprecationWarning:instatkit", "error::FutureWarning"]
@@ -77,11 +77,11 @@ branch = true
 [tool.coverage.report]
 show_missing = true
 skip_covered = true
-fail_under = 88  # measured 89.6 % with branches (91.9 % of the statements): the floor stops it from sliding, it is not a goal
+fail_under = 88  # measured 96 % with branches: the floor stops it from sliding, it is not a goal
 
 [tool.bandit]
 # the program is scanned (tools/ and packaging/ are developer scripts that start processes on purpose)
-exclude_dirs = ["tests", "tools", "packaging"]
+exclude_dirs = ["tools", "packaging"]
 skips = ["B311"]  # `random` makes the invented demo numbers; nothing security-related uses it
 
 [tool.ruff]
@@ -92,8 +92,12 @@ extend-exclude = ["data"]
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "C4", "RUF100"]
 ignore = ["E501", "B905"]  # long lines are a deliberate style here; zip() without strict= is fine
+
+[tool.ruff.lint.isort]
+known-first-party = ["instatkit"]
+
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["B011"]
+"**/tests/*" = ["B011"]
 
 [tool.setuptools.dynamic]
 version = { attr = "instatkit.__version__" }

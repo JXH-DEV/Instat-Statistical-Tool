@@ -202,13 +202,3 @@ def test_json_of_the_diagnostic_is_valid(capsys, tmp_path):
     pf = process_demo("gdp")
     data = json.loads(api.dumps(api.diagnostic(pf, pf.tables[1])))
     assert data["sheet"] == "_tab_6" and data["spec"]["columns"] and data["preview"]
-
-
-def test_version_numbers_agree():
-    """The version in the package, the changelog's newest heading and the metadata a build would use must be the same."""
-    import re
-
-    changelog = (config.ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-    assert re.search(rf"^## {re.escape(__version__)}\b", changelog, re.M), "add a heading for this version to CHANGELOG.md"
-    newest = re.search(r"^## (\d+\.\d+\.\d+)", changelog, re.M).group(1)
-    assert newest == __version__

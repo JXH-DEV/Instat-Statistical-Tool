@@ -9,11 +9,12 @@ from __future__ import annotations
 import ast
 import json
 import re
-from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parent.parent / "instatkit"
+from instatkit.config import ROOT as PROGRAM_ROOT
+
+ROOT = PROGRAM_ROOT / "instatkit"
 CATALOG = json.loads((ROOT / "data" / "sq.json").read_text(encoding="utf-8"))
 JS = (ROOT / "web" / "static" / "app.js").read_text(encoding="utf-8")
 HTML = (ROOT / "web" / "static" / "index.html").read_text(encoding="utf-8")

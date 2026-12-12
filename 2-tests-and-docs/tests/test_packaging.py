@@ -6,11 +6,11 @@ import importlib.util
 import shutil
 import subprocess
 import zipfile
-from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parent.parent
+from instatkit.config import ROOT
+
 SCRIPT = ROOT / "packaging" / "build_release.py"
 
 
@@ -62,8 +62,9 @@ def test_shell_scripts_are_zipped_with_lf_endings(build, tmp_path):
 def test_the_shell_scripts_parse_and_have_no_carriage_returns():
     for name in ("start-instat-explorer.sh", "Start-INSTAT-Explorer.command"):
         path = ROOT / "packaging" / "unix" / name
-        assert b"\r" not in path.read_bytes(), name
-        assert subprocess.run(["bash", "-n", path.as_posix()], capture_output=True, check=False).returncode == 0, name
+        script = path.read_bytes()
+        assert b"\r" not in script, name
+        assert subprocess.run(["bash", "-n"], input=script, capture_output=True, check=False).returncode == 0, name
 
 
 def test_tree_lists_files_with_forward_slashes(build, tmp_path):

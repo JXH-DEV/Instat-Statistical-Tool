@@ -1,6 +1,6 @@
 """Click through the program in a real browser, save the pictures used in the documentation, and fail if the browser reports a problem.
 
-    python tools/screenshots.py                          # this checkout; pictures go to docs/screenshots
+    python tools/screenshots.py                          # this checkout; pictures go to 2-tests-and-docs/docs/screenshots
     python tools/screenshots.py --exe INSTAT-Explorer-0.10.1-windows.exe --out shots
     python tools/screenshots.py --xlsx some-real-file.xlsx --xls some-real-file.xls
     python tools/screenshots.py --web site               # the web version built by tools/build_web.py, served as a static host would
@@ -472,7 +472,7 @@ class Session:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--out", type=Path, default=ROOT / "docs" / "screenshots", help="where the pictures go")
+    ap.add_argument("--out", type=Path, default=ROOT.parent / "2-tests-and-docs" / "docs" / "screenshots", help="where the pictures go")
     ap.add_argument("--exe", help="test the stand-alone .exe (or any launcher) instead of this checkout")
     ap.add_argument("--web", type=Path, help="test the web version: a folder built by tools/build_web.py")
     ap.add_argument("--browser", help="path of Edge, Chrome or Chromium")

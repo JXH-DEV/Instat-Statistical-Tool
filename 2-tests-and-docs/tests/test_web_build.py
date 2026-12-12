@@ -10,11 +10,11 @@ import shutil
 import subprocess
 import sys
 import zipfile
-from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parent.parent
+from instatkit.config import ROOT
+
 SCRIPT = ROOT / "tools" / "build_web.py"
 
 

@@ -7,14 +7,12 @@ import hashlib
 import importlib.util
 import json
 import sys
-from pathlib import Path
 
 import pytest
 
 from instatkit import demo
+from instatkit.config import ROOT
 from instatkit.sources.fetch import Downloaded, FetchError
-
-ROOT = Path(__file__).resolve().parent.parent
 
 
 @pytest.fixture(scope="module")

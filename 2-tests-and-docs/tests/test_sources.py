@@ -16,7 +16,7 @@ from instatkit import config, store
 from instatkit.export.xlsx_writer import Workbook as Writer
 from instatkit.sources import fetch
 from instatkit.sources.fetch import Fetcher, FetchError, Response, is_instat_host, validate_url
-from instatkit.sources.page_links import filename_of, normalize_url, parse_page
+from instatkit.sources.page_links import filename_of, normalize_url, parse_page, pdf_links
 from instatkit.sources.resolve import looks_like_url, resolve
 from instatkit.sources.search import search_topics
 from instatkit.sources.topic_index import THEMES
@@ -498,6 +498,12 @@ def test_broken_html_does_not_stop_the_listing():
 def test_unclosed_link_before_the_next_still_counts():
     page = parse_page('<a href="/media/1/a.xlsx">First<a href="/media/2/b.xlsx">Second</a>', PAGE)  # a browser closes the first at the second
     assert [(f.filename, f.label) for f in page.files] == [("a.xlsx", "First"), ("b.xlsx", "Second")]
+
+
+def test_the_pdfs_of_a_page_are_listed_once_by_file_name():
+    assert pdf_links(LISTING, PAGE) == {"report.pdf": "https://www.instat.gov.al/media/103/report.pdf"}
+    twice = '<a href="/media/1/Release.PDF">A</a><a href="http://[::1/broken.pdf">broken</a><a href="/media/2/Release.PDF">again</a>'
+    assert pdf_links(twice, PAGE) == {"Release.PDF": "https://www.instat.gov.al/media/1/Release.PDF"}, "the first link to a name wins; a bad address is skipped"
 
 
 def test_normalize_url_and_filename_of_agree_on_non_ascii_names():

@@ -258,7 +258,7 @@ def test_percent_fractions_have_no_float_noise():
     assert got == sorted(round(v * 100, 10) for _n, *vs in data for v in vs)
 
 
-def _prices_by_code(header, code_style="mixed"):
+def _prices_by_code(header):
     rows = [["Indekset tremujore të çmimeve", "Quarterly price indices"], [], ["NVE", "Përshkrimi", *header]]
     names = [("", "Gjithsej"), ("B", "Industri Nxjerrëse"), ("06", "Nxjerrja e naftës"), ("07", "Nxjerrja e mineraleve"),
              ("C", "Industria Përpunuese"), ("10", "Përpunimi i produkteve ushqimore"), ("11", "Prodhimi i pijeve"), ("21", "Farmaceutike")]

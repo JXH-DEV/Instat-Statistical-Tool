@@ -98,11 +98,11 @@ def mutate(source: str, k: int) -> str:
     return ast.unparse(ast.fix_missing_locations(tree))
 
 
-def run_tests(copy: Path, timeout: int) -> tuple[bool, str]:
+def run_tests(program: Path, timeout: int) -> tuple[bool, str]:
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
     command = [sys.executable, "-m", "pytest", "-x", "-q", "-p", "no:cacheprovider", "--no-header", "-W", "ignore::DeprecationWarning"]
     try:
-        done = subprocess.run(command, cwd=copy, env=env, capture_output=True, text=True, timeout=timeout)
+        done = subprocess.run(command, cwd=program, env=env, capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
         return False, "timeout"
     return done.returncode == 0, done.stdout[-1500:]
@@ -110,8 +110,8 @@ def run_tests(copy: Path, timeout: int) -> tuple[bool, str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("copy", type=Path, help="a copy of the repository")
-    ap.add_argument("module", help="the module to break, relative to the copy, e.g. instatkit/analysis/checks.py")
+    ap.add_argument("copy", type=Path, help="a copy of the whole repository")
+    ap.add_argument("module", help="the module to break, relative to the program folder of the copy, e.g. instatkit/analysis/checks.py")
     ap.add_argument("--count", type=int, default=22, help="how many mutants (default 22)")
     ap.add_argument("--seed", type=int, default=7, help="which random sample of places (default 7)")
     ap.add_argument("--out", type=Path, default=Path("mutation.json"), help="where to write the results (JSON), updated after every mutant")
@@ -119,21 +119,22 @@ def main() -> int:
     args = ap.parse_args()
 
     copy = args.copy.resolve()
-    if copy == ROOT:
+    if copy == ROOT.parent:
         ap.error("COPY must be a copy of the repository, not the repository itself")
-    target = copy / args.module
+    program = copy / ROOT.name  # the suite runs from here, where pyproject.toml says where the tests are
+    target = program / args.module
     original = target.read_bytes().decode("utf-8")
 
     def put(text: str) -> None:
         target.write_bytes(text.encode("utf-8"))  # byte for byte: write_text would turn \n into \r\n on Windows
 
-    ok, tail = run_tests(copy, args.timeout)
+    ok, tail = run_tests(program, args.timeout)
     if not ok:
         print("the suite does not pass before any change:\n" + tail, file=sys.stderr)
         return 2
     put(original + "\nraise RuntimeError('canary')\n")
     try:
-        canary_ok, _ = run_tests(copy, args.timeout)
+        canary_ok, _ = run_tests(program, args.timeout)
     finally:
         put(original)
     if canary_ok:
@@ -148,7 +149,7 @@ def main() -> int:
         started = time.time()
         try:
             put(mutate(original, k))
-            survived, tail = run_tests(copy, args.timeout)
+            survived, tail = run_tests(program, args.timeout)
         finally:
             put(original)
         killed_by = "" if survived else " | ".join(row[:140] for row in tail.splitlines() if row.startswith(("FAILED", "ERROR")))[:300]

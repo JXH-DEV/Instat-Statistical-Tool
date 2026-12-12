@@ -1,4 +1,4 @@
-"""Run the program over real INSTAT files and report how each was read; the figures in docs/EVIDENCE.md come from this.
+"""Run the program over real INSTAT files and report how each was read; the figures in 2-tests-and-docs/docs/EVIDENCE.md come from this.
 
     python tools/survey.py                      # the default topics; census tables are sampled; about 150 files
     python tools/survey.py --census 0           # without the census tables
@@ -12,7 +12,7 @@ to keep the downloads out of the source folder. Nothing is corrected: the output
 
 ``--check`` is the regression test on real files. INSTAT replaces files at the same address, so a file is compared only when its bytes are the
 ones the baseline was made from (the SHA-256 is recorded); a file that changed is listed, not judged. A changed reading of unchanged bytes means
-the program changed: either a mistake, or an improvement, in which case the baseline is saved again and the difference is explained in the change log.
+the program changed: either a mistake, or an improvement, in which case the baseline is saved again.
 """
 
 from __future__ import annotations

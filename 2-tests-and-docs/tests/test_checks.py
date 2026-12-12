@@ -239,7 +239,7 @@ def test_two_subtotals_among_the_parts_are_named_together():
 
 
 # --- shares ---
-def shares(columns, last_column_values=None):
+def shares(columns):
     """Three regions whose shares add up to ``columns`` in every period (a list of sums, one per period)."""
     years = list(range(2000, 2000 + len(columns)))
     rows = [("Tirana", [s - 60 for s in columns]), ("Durres", [30] * len(columns)), ("Vlora", [30] * len(columns))]
