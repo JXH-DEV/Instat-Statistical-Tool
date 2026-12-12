@@ -77,7 +77,7 @@ Add `--lang sq` to any of them for Albanian, or set `INSTAT_LANG=sq`.
 - It has been run over 148 real INSTAT files: every file on 17 topic pages and a sample of 30 census tables. 144 could be read (4 links no longer work on INSTAT's site) and held 276 tables. In 91 % of them none of the program's own checks failed; the others are marked on screen as probably read wrongly.
 - A check that passes does not prove a table is right, so the numbers were also compared with 149 figures that INSTAT states in ten of its own press releases. They agree, except one cell in INSTAT's own table; the contributions of groups to inflation are approximate and agree to within 0.02 percentage points ([the comparison](../2-tests-and-docs/docs/PUBLISHED_COMPARISON.md)). INSTAT publishes about 640 Excel files and most have not been tried.
 - When a file is read wrongly, the How it was read tab shows what happened and lets you correct it, and Export has a "Report a problem" file you can attach to an issue. The method and the numbers are in [EVIDENCE.md](../2-tests-and-docs/docs/EVIDENCE.md), the known limits in [LIMITATIONS.md](../2-tests-and-docs/docs/LIMITATIONS.md).
-- Windows is the only system it has been run on. Nothing in the code is Windows specific, but macOS and Linux are untested.
+- On every change GitHub runs the tests on Windows, Linux and macOS (Python 3.11 and 3.14) and clicks through the program in a browser on Linux. By hand it has only been tried on Windows.
 - INSTAT's statistical database (PxWeb) is not supported, only the Excel and CSV files on the topic pages.
 - Tables with very deep headers get generic names for their breakdowns (`category`, `category_2`). The values are right, the names are not always meaningful.
 - Inflation contributions are approximate: they use the published weights and ignore chain-linking.
@@ -106,6 +106,8 @@ bandit -q -c pyproject.toml -r instatkit
 python tools/screenshots.py   # drives the program in Edge, Chrome or Chromium and fails on any browser error
 python tools/build_web.py --out site && python tools/screenshots.py --web site   # the web version, built and tried in a browser
 ```
+
+On every push GitHub runs the tests on Windows, Linux and macOS and the other checks on Linux (`.github/workflows/ci.yml`); `web.yml` builds and tries the web version.
 
 The tests read the sample workbooks of `instatkit/demo.py`, which also return the numbers they wrote, so what the reader recovers can be
 compared with the truth cell by cell. The release files are made with `python packaging/build_release.py` (see
@@ -191,7 +193,7 @@ Shto `--lang sq` te cilado prej tyre për shqip, ose vendos `INSTAT_LANG=sq`.
 - Është ekzekutuar mbi 148 skedarë të vërtetë të INSTAT-it: çdo skedar i 17 faqeve të temave dhe një mostër prej 30 tabelash të regjistrimit. 144 u lexuan (4 lidhje nuk punojnë më në faqen e INSTAT-it) dhe dhanë 276 tabela. Në 91 % të tyre asnjë nga kontrollet e vetë programit nuk dështoi, ndërsa të tjerat shënohen në ekran si ndoshta të lexuara gabim.
 - Një kontroll i kaluar nuk provon se një tabelë është e saktë, ndaj numrat u krahasuan edhe me 149 shifra që vetë INSTAT-i jep në dhjetë komunikata të veta për shtyp. Ato përputhen, me përjashtim të një qelize në tabelën e vetë INSTAT-it; kontributet e grupeve në inflacion janë të përafërta dhe përputhen brenda 0,02 pikë përqindjeje ([krahasimi](../2-tests-and-docs/docs/PUBLISHED_COMPARISON.md)). INSTAT-i boton rreth 640 skedarë Excel dhe shumica nuk janë provuar.
 - Kur një skedar lexohet gabim, skeda Si u lexua tregon çfarë ndodhi dhe të lejon ta korrigjosh, dhe te Eksporto ka një skedar "Raporto një problem" që mund ta bashkëngjitësh te një issue. Metoda dhe numrat janë te [EVIDENCE.md](../2-tests-and-docs/docs/EVIDENCE.md), kufizimet e njohura te [LIMITATIONS.md](../2-tests-and-docs/docs/LIMITATIONS.md) (në anglisht).
-- Vetëm në Windows është provuar. Në kod nuk ka asgjë të veçantë për Windows, por macOS dhe Linux nuk janë provuar.
+- Në çdo ndryshim GitHub i ekzekuton testet në Windows, Linux dhe macOS (Python 3.11 dhe 3.14) dhe e kalon programin nëpër një shfletues në Linux. Me dorë është provuar vetëm në Windows.
 - Baza statistikore e INSTAT-it (PxWeb) nuk mbështetet, vetëm skedarët Excel dhe CSV në faqet e temave.
 - Tabelat me koka shumë të shtresuara marrin emra të përgjithshëm për ndarjet (`category`, `category_2`). Vlerat janë të sakta, emrat jo gjithmonë kuptimplotë.
 - Kontributet e inflacionit janë të përafërta: përdorin peshat e publikuara dhe nuk marrin parasysh zinxhirimin.

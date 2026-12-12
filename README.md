@@ -1,5 +1,7 @@
 # INSTAT Explorer
 
+[![CI](https://github.com/JXH-DEV/Instat-Statistical-Tool/actions/workflows/ci.yml/badge.svg)](https://github.com/JXH-DEV/Instat-Statistical-Tool/actions/workflows/ci.yml)
+
 A program that reads the Excel tables published by INSTAT, the Institute of Statistics of Albania, tidies them up and tells you in plain
 sentences what is in them. It works in English and in Albanian.
 

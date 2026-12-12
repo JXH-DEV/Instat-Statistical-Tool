@@ -1,6 +1,6 @@
 # What has been tested
 
-How the program was tested, what came out, and what the tests cannot show. The survey and the comparison with INSTAT's press releases were run on version 0.10.1. The test suite last ran on Windows with Python 3.14.2 and pandas 3.0.6.
+How the program was tested, what came out, and what the tests cannot show. The survey and the comparison with INSTAT's press releases were run on version 0.10.1. The test suite last ran on Windows with Python 3.14.2 and pandas 3.0.6. GitHub also runs it on Windows, Linux and macOS with Python 3.11 and 3.14 on every change.
 
 Commands in this document are run in the `1-program-and-build` folder.
 
@@ -78,7 +78,7 @@ These are consistency checks. They catch most misreadings, because a misread tab
 
 ## 5. Automated tests
 
-There are 1,941 tests. They need no network and no browser, and the whole run takes a minute or two. Together they run 96 % of the program's statements and branches (`python -m pytest --cov`; the floor in `pyproject.toml` is 88 %, which stops the figure from sliding and is not a goal). `ruff` finds nothing in the program, the tools or the tests, `mypy` finds no type problems in the program, and `bandit` reports nothing apart from a few warnings that do not apply, which are marked in the code (the commands are in section 7, the settings in `pyproject.toml`). The tests are in `2-tests-and-docs/tests` and cover:
+There are 1,946 tests. They need no network and no browser, and the whole run takes a minute or two. Together they run 96 % of the program's statements and branches (`python -m pytest --cov`; the floor in `pyproject.toml` is 88 %, which stops the figure from sliding and is not a goal). `ruff` finds nothing in the program, the tools or the tests, `mypy` finds no type problems in the program, and `bandit` reports nothing apart from a few warnings that do not apply, which are marked in the code (the commands are in section 7, the settings in `pyproject.toml`). The tests are in `2-tests-and-docs/tests` and cover:
 
 - the exact recovery, cell by cell and in English and Albanian, of the numbers written into seven synthetic workbooks that imitate INSTAT layouts (consumer prices, labour force survey, national accounts with cover and contents sheets, foreign trade, population with a two-level header, tourism, wages with `..` and `-` markers);
 - hostile and broken files (empty, truncated, wrong format, XML entity bombs, oversize parts, too many merged ranges, a header made of 50 asterisks), which end in a message and never in a crash or a hang;

@@ -22,7 +22,7 @@ The How it was read tab shows the original sheet coloured by what the program de
 
 - 148 real INSTAT files, 144 of them readable (four links no longer work on INSTAT's site), holding 276 tables. In 91 % of the tables no check failed. The others are marked on screen as probably read wrongly.
 - 149 figures from ten INSTAT press releases (consumer prices, GDP, labour force, wages, trade, building permits, births, tourism and more), worked out from the Excel tables and compared with what INSTAT states. 140 are equal after rounding, 1 is equal when INSTAT's rounded levels are used, 7 are close (approximate by design) and 1 differs, in a cell of INSTAT's own table. The comparison also found two reading defects in the program, now fixed, that none of its own checks could see.
-- 1,941 automated tests that run 96 % of the program's statements and branches.
+- 1,946 automated tests that run 96 % of the program's statements and branches.
 - The program driven in a real browser, in both languages, light and dark and at phone width, with no console error, failed request or security-policy violation.
 - It is local only, asks for an access token and has no telemetry ([SECURITY_AND_PRIVACY.md](SECURITY_AND_PRIVACY.md)).
 
