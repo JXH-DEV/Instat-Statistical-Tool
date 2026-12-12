@@ -37,7 +37,7 @@ python -m http.server -d site               # to try it: http://localhost:8000
 
 ### On GitHub Pages
 
-`.github/workflows/web.yml` builds the site on every push and pull request, clicks through it in a real browser, and on `main` publishes it. It needs one setting, once: under Settings, Pages, choose **GitHub Actions** as the source. The site is then at `https://<user>.github.io/<repository>/`. With the default source, "Deploy from a branch", Pages shows the README instead of the program.
+`.github/workflows/web.yml` builds the site on every push and pull request, clicks through it in a real browser, and on `main` publishes it at `https://<user>.github.io/<repository>/`. Set the source to **GitHub Actions** once, under Settings, Pages. With the default, "Deploy from a branch", GitHub also turns the README into a page after every push, and until the program is published again, about a minute later, that page is the one people see.
 
 The build downloads Pyodide once into `.web-cache` and refuses anything whose hash differs from the one pinned in `tools/build_web.py` (Pyodide 314.0.7). To move to a newer Pyodide, change the version and the pinned hash together and check the result with `python tools/screenshots.py --web site`. `site/THIRD-PARTY.txt` lists what the site contains and under which licence (Pyodide is MPL-2.0).
 

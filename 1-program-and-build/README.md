@@ -28,7 +28,7 @@ Get the `.exe` from the Releases page and double-click it. Python is inside, so 
 
 ### In a browser, with nothing to install
 
-The web version runs the same program inside your browser: upload an Excel or CSV file and read the results. Your files are not sent to any server. It cannot download from instat.gov.al (browsers do not allow it), so download the file from INSTAT's page and upload it. [WEB.md](../2-tests-and-docs/docs/WEB.md) says how it works and how to build and host it.
+The web version runs the same program inside your browser: upload an Excel or CSV file and read the results. It is online at https://jxh-dev.github.io/Instat-Statistical-Tool/. Your files are not sent to any server. It cannot download from instat.gov.al (browsers do not allow it), so download the file from INSTAT's page and upload it. [WEB.md](../2-tests-and-docs/docs/WEB.md) says how it works and how to build and host it.
 
 ### Anything else
 
@@ -144,7 +144,7 @@ Merr skedarin `.exe` nga faqja Releases dhe hape me dy klikime. Python është b
 
 ### Në shfletues, pa instaluar asgjë
 
-Versioni në ueb e ekzekuton të njëjtin program brenda shfletuesit: ngarko një skedar Excel ose CSV dhe lexo rezultatet. Skedarët e tu nuk dërgohen në asnjë server. Nuk mund të shkarkojë nga instat.gov.al (shfletuesit nuk e lejojnë), ndaj shkarkoje skedarin nga faqja e INSTAT-it dhe ngarkoje. [WEB.md](../2-tests-and-docs/docs/WEB.md) (në anglisht) shpjegon si punon dhe si ndërtohet e vihet në një server.
+Versioni në ueb e ekzekuton të njëjtin program brenda shfletuesit: ngarko një skedar Excel ose CSV dhe lexo rezultatet. Gjendet në https://jxh-dev.github.io/Instat-Statistical-Tool/. Skedarët e tu nuk dërgohen në asnjë server. Nuk mund të shkarkojë nga instat.gov.al (shfletuesit nuk e lejojnë), ndaj shkarkoje skedarin nga faqja e INSTAT-it dhe ngarkoje. [WEB.md](../2-tests-and-docs/docs/WEB.md) (në anglisht) shpjegon si punon dhe si ndërtohet e vihet në një server.
 
 ### Çdo sistem tjetër
 

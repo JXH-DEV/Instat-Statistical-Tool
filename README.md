@@ -5,6 +5,8 @@
 A program that reads the Excel tables published by INSTAT, the Institute of Statistics of Albania, tidies them up and tells you in plain
 sentences what is in them. It works in English and in Albanian.
 
+You can try it in your browser, with nothing to install, at https://jxh-dev.github.io/Instat-Statistical-Tool/.
+
 The repository has two folders:
 
 - [1-program-and-build](1-program-and-build) is the program, its web version and the files that build the Windows release. Its
