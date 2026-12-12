@@ -113,10 +113,11 @@ class Site:
 class Browser:
     """A headless browser driven over the DevTools protocol. Everything it reports as wrong is collected in ``problems``."""
 
-    def __init__(self, exe: str) -> None:
+    def __init__(self, exe: str, sandbox: bool = True) -> None:
         port = free_port()
         self.profile = tempfile.mkdtemp(prefix="instat-shots-profile-")
-        flags = ["--no-sandbox"] if getattr(os, "geteuid", lambda: 1)() == 0 else []  # Chrome refuses to start as root (a container) with its sandbox on
+        root = getattr(os, "geteuid", lambda: 1)() == 0  # Chrome refuses to start as root (a container) with its sandbox on
+        flags = ["--no-sandbox"] if root or not sandbox else []
         self.proc = subprocess.Popen([exe, "--headless=new", f"--remote-debugging-port={port}", f"--user-data-dir={self.profile}", "--no-first-run",
                                       "--disable-gpu", "--hide-scrollbars", "--force-color-profile=srgb", *flags, "about:blank"],
                                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -476,6 +477,7 @@ def main() -> int:
     ap.add_argument("--exe", help="test the stand-alone .exe (or any launcher) instead of this checkout")
     ap.add_argument("--web", type=Path, help="test the web version: a folder built by tools/build_web.py")
     ap.add_argument("--browser", help="path of Edge, Chrome or Chromium")
+    ap.add_argument("--no-sandbox", action="store_true", help="start the browser without its sandbox, for a CI runner or a container that does not allow it")
     ap.add_argument("--xlsx", type=Path, help="a real INSTAT .xlsx file to open")
     ap.add_argument("--xls", type=Path, help="a real INSTAT .xls file to open")
     args = ap.parse_args()
@@ -489,7 +491,7 @@ def main() -> int:
         app = App([args.exe, "--no-browser", "--port", "0"], env, None)
     else:
         app = App([sys.executable, "-m", "instatkit", "--no-browser", "--port", "0"], env, ROOT)
-    browser = Browser(find_browser(args.browser))
+    browser = Browser(find_browser(args.browser), sandbox=not args.no_sandbox)
     session = Session(browser, app, out, work, web=bool(args.web))
     session.say(f"testing {'the web version in ' + str(args.web) if args.web else 'the program in ' + args.exe if args.exe else 'this checkout'}, pictures into {out}")
     clean_exit = False

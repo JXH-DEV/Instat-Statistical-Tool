@@ -1,0 +1,52 @@
+name: Web version
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and try the site
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: 1-program-and-build/pyproject.toml
+      - name: Install
+        run: python -m pip install -e "1-program-and-build[dev]"
+      - name: Build the site
+        run: python 1-program-and-build/tools/build_web.py
+      - name: Click through the site in a real browser
+        run: python 1-program-and-build/tools/screenshots.py --web 1-program-and-build/site --no-sandbox --out "$RUNNER_TEMP/shots"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: 1-program-and-build/site
+
+  deploy:
+    name: Publish on GitHub Pages
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
